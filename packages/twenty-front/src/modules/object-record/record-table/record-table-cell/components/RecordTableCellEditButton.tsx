@@ -15,6 +15,7 @@ export const RecordTableCellEditButton = () => {
   const { openTableCell } = useOpenRecordTableCellFromCell();
   const isFieldInputOnly = useIsFieldInputOnly();
   const isFirstColumn = cellPosition.column === 0;
+  const isMainButtonOpeningRecord = !isFieldInputOnly && isFirstColumn;
   const customButtonIcon = useGetButtonIcon();
 
   const secondaryButton = useGetSecondaryRecordTableCellButton();
@@ -26,15 +27,16 @@ export const RecordTableCellEditButton = () => {
       : IconPencil;
 
   const handleMainButtonClick = () => {
-    if (!isFieldInputOnly && isFirstColumn) {
+    if (isMainButtonOpeningRecord) {
       openTableCell(undefined, true);
     } else {
       openTableCell();
     }
   };
 
-  const mainButtonAriaLabel =
-    !isFieldInputOnly && isFirstColumn ? t`Open record` : t`Edit field`;
+  const mainButtonAriaLabel = isMainButtonOpeningRecord
+    ? t`Open record`
+    : t`Edit field`;
 
   return (
     <RecordTableCellButtons

@@ -56,6 +56,7 @@ export const useGetSecondaryRecordTableCellButton = () => {
   let openLinkOnClick: () => void = () => {};
   let copyOnClick: () => void = () => {};
   let openInAppOnClick: () => void = () => {};
+  let openLinkAriaLabel = '';
 
   if (isFieldPhones(fieldDefinition)) {
     const { primaryPhoneCallingCode = '', primaryPhoneNumber = '' } =
@@ -64,6 +65,7 @@ export const useGetSecondaryRecordTableCellButton = () => {
     openLinkOnClick = () => {
       window.open(`tel:${phoneNumber}`, '_blank');
     };
+    openLinkAriaLabel = t`Call phone number`;
     copyOnClick = () => {
       copyToClipboard(phoneNumber, t`Phone number copied to clipboard`);
     };
@@ -74,6 +76,7 @@ export const useGetSecondaryRecordTableCellButton = () => {
     openLinkOnClick = () => {
       window.open(`mailto:${email}`, '_blank');
     };
+    openLinkAriaLabel = t`Send email`;
     copyOnClick = () => {
       copyToClipboard(email, t`Email copied to clipboard`);
     };
@@ -87,6 +90,7 @@ export const useGetSecondaryRecordTableCellButton = () => {
     openLinkOnClick = () => {
       window.open(ensureAbsoluteUrl(url), '_blank');
     };
+    openLinkAriaLabel = t`Open link`;
     copyOnClick = () => {
       copyToClipboard(url, t`Link copied to clipboard`);
     };
@@ -108,7 +112,7 @@ export const useGetSecondaryRecordTableCellButton = () => {
   };
 
   const ariaLabelByAction = {
-    [FieldMetadataSettingsOnClickAction.OPEN_LINK]: t`Open link`,
+    [FieldMetadataSettingsOnClickAction.OPEN_LINK]: openLinkAriaLabel,
     [FieldMetadataSettingsOnClickAction.COPY]: t`Copy to clipboard`,
     [FieldMetadataSettingsOnClickAction.OPEN_IN_APP]: t`Open email in app`,
   };
